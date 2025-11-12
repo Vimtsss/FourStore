@@ -1,0 +1,42 @@
+/* polished loading screen styles */
+.loading-container {
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: radial-gradient(1200px 600px at 50% 30%, rgba(124,58,237,0.25) 0%, rgba(0,0,0,0.85) 60%);
+  backdrop-filter: blur(6px);
+  z-index:9999;
+  transition:opacity .6s ease, transform .6s ease;
+}
+
+.loading-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(124,58,237,0.15);
+  padding: 28px 36px;
+  border-radius: 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  box-shadow: 0 8px 30px rgba(11,9,29,0.6);
+}
+
+.spinner {
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  background: conic-gradient(#8b5cf6, #7c3aed 40%, rgba(255,255,255,0.05));
+  mask: radial-gradient(circle, transparent 45%, black 46%);
+  -webkit-mask: radial-gradient(circle, transparent 45%, black 46%);
+  animation:spin 1s linear infinite;
+  box-shadow: 0 0 30px rgba(124,58,237,0.25);
+}
+
+@keyframes spin { 0%{transform:rotate(0)}100%{transform:rotate(360deg)} }
+
+.loading-title { font-family: 'Orbitron', sans-serif; font-size:20px; color:#d6c9ff; margin:0; letter-spacing:1px; }
+.loading-sub { font-family: 'Inter', sans-serif; font-size:13px; margin:0; color:#cfc6ff; opacity:0.9 }
+
+.loading-container.fade-out { opacity:0; pointer-events:none; transform:scale(0.995); }

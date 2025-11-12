@@ -1,0 +1,33 @@
+/* Global site styles to complement Tailwind utility classes and the loading screen */
+:root{
+  --accent: #7c3aed;
+  --accent-2: #8b5cf6;
+  --muted: #b9aef0;
+}
+
+body{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#eae6ff}
+
+/* nav link styles when using Tailwind utilities; these provide subtle hover backgrounds */
+.nav-link{
+  color: #dcd6ff;
+  text-decoration:none;
+  padding:6px 10px; border-radius:8px; transition:all .18s ease; font-weight:500;
+}
+.nav-link:hover{background:rgba(124,58,237,0.08); color:var(--accent-2); transform:translateY(-1px)}
+
+.brand{font-weight:700; color:var(--accent-2)}
+
+/* content container spacing */
+.main-card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(11,9,29,0.5);}
+
+/* buttons */
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; padding:10px 14px; border-radius:10px; border:none; box-shadow:0 6px 20px rgba(124,58,237,0.18);}
+.btn-primary:hover{filter:brightness(1.05); transform:translateY(-1px)}
+
+/* footer tweak */
+footer{color:#cfc6ff}
+
+/* small responsive helpers */
+@media (max-width:640px){
+  .nav-link{padding:8px 6px}
+}
