@@ -1,33 +1,70 @@
 /* Global site styles to complement Tailwind utility classes and the loading screen */
 :root{
-  --accent: #7c3aed;
-  --accent-2: #8b5cf6;
-  --muted: #b9aef0;
+  /* Palette provided by user */
+  --black: #000000; /* Hitam */
+  --deep-night: #0d0d1a; /* Biru tua gelap */
+  --neon-purple: #7f5af0; /* Ungu neon (utama) */
+  --neon-cyan: #00b4d8; /* Biru neon / cyan (sekunder) */
+  --soft-white: #e0e0ff; /* Putih keabu */
+  --card-navy: #111122; /* Abu gelap / navy abu */
+  --border-soft: #2a2a3a; /* Border ungu muda */
+  --soft-red: #ff4d4d; /* Merah lembut */
+  --purple-400: #a78bfa; /* tailwind purple-400-ish fallback */
 }
 
-body{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#eae6ff}
+body{font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--soft-white); background: radial-gradient(circle at 10% 10%, var(--deep-night) 0%, var(--black) 60%);}
 
 /* nav link styles when using Tailwind utilities; these provide subtle hover backgrounds */
 .nav-link{
-  color: #dcd6ff;
+  color: var(--soft-white);
   text-decoration:none;
   padding:6px 10px; border-radius:8px; transition:all .18s ease; font-weight:500;
 }
-.nav-link:hover{background:rgba(124,58,237,0.08); color:var(--accent-2); transform:translateY(-1px)}
+.nav-link:hover{background: linear-gradient(90deg, rgba(127,90,240,0.08), rgba(0,180,216,0.06)); color:var(--neon-purple); transform:translateY(-1px)}
 
-.brand{font-weight:700; color:var(--accent-2)}
+.brand{font-weight:700; color:var(--neon-purple)}
 
 /* content container spacing */
-.main-card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(11,9,29,0.5);}
+.main-card{background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(11,9,29,0.6); border:1px solid rgba(42,42,58,0.12);}
 
 /* buttons */
-.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; padding:10px 14px; border-radius:10px; border:none; box-shadow:0 6px 20px rgba(124,58,237,0.18);}
-.btn-primary:hover{filter:brightness(1.05); transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(90deg,var(--neon-purple),var(--neon-cyan)); color:var(--black); padding:10px 14px; border-radius:10px; border:none; box-shadow:0 8px 30px rgba(127,90,240,0.18); font-weight:600}
+.btn-primary:hover{filter:brightness(1.02); transform:translateY(-2px)}
+
+/* subtle utility colors */
+.text-muted{color:var(--soft-white); opacity:.85}
 
 /* footer tweak */
-footer{color:#cfc6ff}
+footer{color:var(--soft-white); opacity:.85}
 
 /* small responsive helpers */
 @media (max-width:640px){
   .nav-link{padding:8px 6px}
 }
+
+/* card accents */
+.main-card[style*="background:rgba(124,58,237"]{border:1px solid rgba(127,90,240,0.06)}
+
+/* game card animations */
+.game-card{transition:all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position:relative}
+.game-card:hover{transform:translateY(-8px) scale(1.02); box-shadow:0 20px 50px rgba(127,90,240,0.25)}
+.game-card::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at center, rgba(127,90,240,0.08) 0%, transparent 70%); opacity:0; transition:opacity 0.35s ease; pointer-events:none; border-radius:12px}
+.game-card:hover::before{opacity:1}
+
+/* neon glow text */
+.glow-text{text-shadow:0 0 10px rgba(127,90,240,0.5), 0 0 20px rgba(0,180,216,0.3)}
+.glow-text:hover{text-shadow:0 0 15px rgba(127,90,240,0.8), 0 0 30px rgba(0,180,216,0.5)}
+
+/* floating animation */
+@keyframes float{
+  0%, 100%{transform:translateY(0px)}
+  50%{transform:translateY(-12px)}
+}
+.float-animate{animation:float 3s ease-in-out infinite}
+
+/* pulse glow border */
+@keyframes pulse-glow{
+  0%, 100%{box-shadow:0 0 10px rgba(127,90,240,0.3), 0 0 20px rgba(127,90,240,0.1)}
+  50%{box-shadow:0 0 15px rgba(127,90,240,0.6), 0 0 30px rgba(127,90,240,0.2)}
+}
+.pulse-glow{animation:pulse-glow 2.5s ease-in-out infinite}

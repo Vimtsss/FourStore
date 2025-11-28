@@ -8,7 +8,7 @@ class TransaksiController extends Controller
 {
     public function index() {
         $transaksis = Transaksi::with('user')->latest()->paginate(15);
-        return view('admin.transaksis.index', compact('transaksis'));
+        return view('admin.transaksi.index', compact('transaksis'));
     }
 
     public function updateStatus(Request $request, $id) {

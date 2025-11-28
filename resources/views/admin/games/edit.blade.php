@@ -9,7 +9,7 @@
     <input name="stok" value="{{ $game->stok }}" type="number" class="w-full p-2 mb-2 bg-[#1a0b3a] rounded">
     <textarea name="deskripsi" class="w-full p-2 mb-2 bg-[#1a0b3a] rounded">{{ $game->deskripsi }}</textarea>
     <input type="file" name="gambar" class="mb-4">
-    <button class="bg-purple-600 p-2 rounded">Update</button>
+    <button class="bg-purple-600 p-2 rounded">Perbarui</button>
   </form>
 </div>
 @endsection

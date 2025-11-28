@@ -1,10 +1,10 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{
-    HomeController, AuthController, GameController, CartController, TransaksiController
+    HomeController, AuthController, GameController, CartController, TransaksiController, PaymentController
 };
 use App\Http\Controllers\Admin\{
-    DashboardController, GameController as AdminGameController, TransaksiController as AdminTransaksiController
+    DashboardController, GameController as AdminGameController, TransaksiController as AdminTransaksiController, PaymentController as AdminPaymentController
 };
 
 /* Public */
@@ -30,12 +30,30 @@ Route::middleware('auth')->group(function() {
     Route::post('/checkout/process',[CartController::class,'processCheckout'])->name('cart.process');
 
     Route::get('/my-transactions',[TransaksiController::class,'index'])->name('transaksi.index');
+    Route::get('/my-transactions/{id}', [TransaksiController::class, 'show'])->name('transaksi.show');
+    // Top up saldo (customer)
+    Route::get('/topup', [PaymentController::class, 'show'])->name('topup');
 });
 
 /* Admin routes */
-Route::middleware(['auth','admin'])->prefix('admin')->name('admin.')->group(function() {
-    Route::get('/dashboard',[DashboardController::class,'index'])->name('dashboard');
+/* Admin routes */
+Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    
+    // Games resource
     Route::resource('games', AdminGameController::class);
-    Route::get('/transaksis',[AdminTransaksiController::class,'index'])->name('transaksis.index');
-    Route::post('/transaksis/{id}/update-status',[AdminTransaksiController::class,'updateStatus'])->name('transaksis.updateStatus');
+    
+    // Transaksi resource (akan generate admin.transaksis.index, admin.transaksis.show, dll)
+    Route::resource('transaksis', AdminTransaksiController::class)->only(['index']);
+    
+    // Custom route untuk update status
+    Route::post('/transaksis/{id}/update-status', [AdminTransaksiController::class, 'updateStatus'])
+        ->name('transaksis.updateStatus');
+
+    // Admin top-up user
+    Route::post('/users/topup', [DashboardController::class, 'topUpUser'])->name('users.topup');
+
+    // Admin manage payment info (Whatsapp link & QRIS)
+    Route::get('/payment', [AdminPaymentController::class, 'edit'])->name('payment.edit');
+    Route::post('/payment', [AdminPaymentController::class, 'update'])->name('payment.update');
 });

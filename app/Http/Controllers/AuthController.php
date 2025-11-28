@@ -31,7 +31,7 @@ class AuthController extends Controller
             'email'=>$request->email,
             'password'=>Hash::make($request->password),
             'role'=>'user',
-            'saldo'=>500000
+            'saldo'=>0
         ]);
         return redirect()->route('login')->with('success','Registrasi berhasil. Silakan login.');
     }
